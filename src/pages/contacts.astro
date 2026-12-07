@@ -13,30 +13,36 @@ import { product, links, supportMailto } from '../data/site';
   title="Contact and support | Textaudible"
   description="Get help with Textaudible: contact by email, report a problem on GitHub, and answers to common questions."
 >
-  <div class="page-band">
+  <section class="page-hero" aria-labelledby="page-title">
     <div class="container">
       <p class="eyebrow">Support</p>
-      <h1>Contact and support</h1>
-      <p class="band-note">Most questions are answered below. If yours is not, email {product.email}.</p>
+      <h1 id="page-title">How can we help?</h1>
+      <p class="page-lead">Most answers are a click away. If yours is not, email the publisher, {product.publisher}, at {product.email}.</p>
     </div>
-  </div>
+  </section>
 
   <div class="container section-tight">
-    <div class="contact-grid">
-      <div class="card card-featured">
-        <span class="card-icon"><Icon name="mail" size={28} /></span>
+    <ul class="help-choices">
+      <li class="help-choice help-choice-main">
+        <span class="tile-icon"><Icon name="mail" size={26} /></span>
         <h2>Email support</h2>
-        <p>The quickest way to get help. The button opens your email app with a short form to fill in.</p>
-        <p><a class="btn btn-primary" href={supportMailto}>Write an email</a></p>
+        <p>Opens your email app with a short form to fill in.</p>
+        <a class="btn btn-primary" href={supportMailto}>Write an email</a>
         <p class="small">Or write to <a href={`mailto:${product.email}`}>{product.email}</a></p>
-      </div>
-      <div class="card">
-        <span class="card-icon"><Icon name="bug" size={28} /></span>
-        <h2>Report a problem on GitHub</h2>
-        <p>Report a bug, or see problems other people have already reported. Anything you post there is public.</p>
-        <p><a class="btn btn-outline" href={links.issues}>Open GitHub Issues</a></p>
-      </div>
-    </div>
+      </li>
+      <li class="help-choice">
+        <span class="tile-icon"><Icon name="question" size={26} /></span>
+        <h2>Questions and answers</h2>
+        <p>Messages, privacy, files, installing and updating.</p>
+        <a class="link-more" href="#faq">Browse answers <Icon name="chevron" size={18} /></a>
+      </li>
+      <li class="help-choice">
+        <span class="tile-icon"><Icon name="bug" size={26} /></span>
+        <h2>Report a problem</h2>
+        <p>Report a bug on GitHub, or see what others have reported. Posts there are public.</p>
+        <a class="link-more" href={links.issues}>Open GitHub Issues <Icon name="chevron" size={18} /></a>
+      </li>
+    </ul>
 
     <section class="include-box" aria-labelledby="what-to-include">
       <h2 id="what-to-include">What to include in a support request</h2>
@@ -50,27 +56,31 @@ import { product, links, supportMailto } from '../data/site';
     </section>
 
     <section aria-labelledby="faq" class="faq">
-      <h2 id="faq">Questions and answers</h2>
+      <header class="section-head section-head-left">
+        <p class="eyebrow">Answers</p>
+        <h2 id="faq">Questions and answers</h2>
+      </header>
 
       <h3 class="faq-group">Messages and problems</h3>
+      <div class="list-group">
       <details id="engine">
-        <summary>"The voice engine did not answer"</summary>
+        <summary><span>"The voice engine did not answer"</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body"><p>Press <strong>Restart voice engine</strong>. Your script is not lost.</p></div>
       </details>
       <details id="too-long">
-        <summary>"Too long to preview"</summary>
+        <summary><span>"Too long to preview"</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body"><p>Preview is for single lines. Use <strong>Make the audio file</strong> for longer text. It shows progress and can be stopped.</p></div>
       </details>
       <details id="slow">
-        <summary>It is taking a long time</summary>
+        <summary><span>It is taking a long time</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body"><p>Look at the time left under the progress bar. Closing other programs helps more than anything else. You can press <strong>Stop</strong> at any time. With One file, what was made so far is kept.</p></div>
       </details>
       <details id="file-exists">
-        <summary>A file already exists</summary>
+        <summary><span>A file already exists</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body"><p>Textaudible will not replace a file unless you tick <strong>Replace files that are already there</strong>.</p></div>
       </details>
       <details id="window">
-        <summary>The window does not appear (Linux)</summary>
+        <summary><span>The window does not appear (Linux)</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body">
           <p>Textaudible needs your system's WebKit library. Install it and try again:</p>
           <ul>
@@ -79,10 +89,12 @@ import { product, links, supportMailto } from '../data/site';
           </ul>
         </div>
       </details>
+      </div>
 
       <h3 class="faq-group">Privacy and your files</h3>
+      <div class="list-group">
       <details id="offline">
-        <summary>How can I check that it works offline?</summary>
+        <summary><span>How can I check that it works offline?</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body">
           <p>Textaudible has no network access, and you can check this yourself. On Linux, close it, then start it with the network taken away:</p>
           <pre><code>unshare -rn --map-user=$(id -u) textaudible-app</code></pre>
@@ -90,20 +102,22 @@ import { product, links, supportMailto } from '../data/site';
         </div>
       </details>
       <details id="settings">
-        <summary>Where are my settings kept?</summary>
+        <summary><span>Where are my settings kept?</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body">
           <p>Your settings and pronunciation list are kept in the app's data folder. On Linux, that is <code>~/.local/share/io.github.2musime.textaudible/</code>. On Windows, the Settings page in the app shows the exact folder.</p>
           <p>Your script is not saved unless you save it (<strong>Save</strong> above the editor, or Ctrl + S), or turn on <strong>Remember my script between sessions</strong> in Settings. Audio goes only to the folder you choose.</p>
         </div>
       </details>
+      </div>
 
       <h3 class="faq-group">Installing and updating</h3>
+      <div class="list-group">
       <details id="update">
-        <summary>How do I update?</summary>
+        <summary><span>How do I update?</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body"><p>Textaudible never updates itself. To update, install the new version over the old one. Your settings stay.</p></div>
       </details>
       <details id="uninstall">
-        <summary>How do I uninstall it?</summary>
+        <summary><span>How do I uninstall it?</span><Icon name="chevronDown" size={20} /></summary>
         <div class="faq-body">
           <ul>
             <li>Fedora: <code>sudo dnf remove textaudible</code></li>
@@ -113,6 +127,7 @@ import { product, links, supportMailto } from '../data/site';
           <p>To remove your settings and pronunciations too, delete the data folder described under <a href="#settings">Where are my settings kept?</a></p>
         </div>
       </details>
+      </div>
     </section>
   </div>
 </Base>
