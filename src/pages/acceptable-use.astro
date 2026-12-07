@@ -1,0 +1,13 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { Content, getHeadings } from '../legal/ACCEPTABLE-USE.md';
+---
+<Legal
+  title="Acceptable Use Policy | Textaudible"
+  description="The Textaudible Acceptable Use Policy: what you may and may not do with speech made by Textaudible."
+  sourcePath="docs/legal/ACCEPTABLE-USE.md"
+  docName="Acceptable Use Policy"
+  headings={getHeadings()}
+>
+  <Content />
+</Legal>

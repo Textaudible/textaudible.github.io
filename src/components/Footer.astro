@@ -1,0 +1,44 @@
+---
+import { product, links } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/">
+          <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32" />
+          <span>{product.name}</span>
+        </a>
+        <p>{product.promise}</p>
+        <p>Contact: <a href={`mailto:${product.email}`}>{product.email}</a></p>
+      </div>
+      <nav aria-label="Product">
+        <h2 class="footer-heading">Product</h2>
+        <ul>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/#download">Download</a></li>
+          <li><a href={links.releases}>GitHub releases</a></li>
+          <li><a href={links.repo}>Source code</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2 class="footer-heading">Legal</h2>
+        <ul>
+          <li><a href="/privacy-policy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/acceptable-use/">Acceptable Use</a></li>
+          <li><a href="/licenses/">Licences</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Help">
+        <h2 class="footer-heading">Help</h2>
+        <ul>
+          <li><a href="/contacts/">Support</a></li>
+          <li><a href="/contacts/#faq">Questions and answers</a></li>
+          <li><a href={links.issues}>Report a problem</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-bottom">{product.copyright}. Textaudible version {product.version}.</p>
+  </div>
+</footer>

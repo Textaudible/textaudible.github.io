@@ -1,0 +1,44 @@
+---
+import Legal from '../layouts/Legal.astro';
+import Todo from '../components/Todo.astro';
+import { Content, getHeadings } from '../legal/PRIVACY.md';
+import { links, product } from '../data/site';
+---
+<Legal
+  title="Privacy Policy | Textaudible"
+  description="The Textaudible Privacy Policy. Textaudible runs entirely on your computer and sends nothing anywhere."
+  sourcePath="docs/legal/PRIVACY.md"
+  docName="Privacy Policy"
+  headings={getHeadings()}
+>
+  <li slot="toc-extra"><a href="#about-this-website">About this website</a></li>
+
+  <Todo slot="before" as="aside" title="Owner action required: data folder for the Microsoft Store version">
+    <p>Section 2 of the policy below gives the Windows data folder as <code>%APPDATA%\io.github.2musime.textaudible\</code>. That is correct for the installer from GitHub. For the Microsoft Store version, Windows keeps the data in <code>%LOCALAPPDATA%\Packages\DavidTUMUSIME.Textaudible_3qxxrp91kgsae\LocalCache\Roaming\io.github.2musime.textaudible\</code>.</p>
+    <p>The policy text below has not been changed. Proposed correction for a new version 1.2, for the owner to approve with its date:</p>
+    <blockquote>
+      <p><strong>Version 1.2, [date to be set by the owner]</strong></p>
+      <p>The data folder is:</p>
+      <ul>
+        <li>Linux: <code>~/.local/share/io.github.2musime.textaudible/</code></li>
+        <li>Windows, installed with the installer from GitHub: <code>%APPDATA%\io.github.2musime.textaudible\</code></li>
+        <li>Windows, installed from the Microsoft Store: <code>%LOCALAPPDATA%\Packages\DavidTUMUSIME.Textaudible_3qxxrp91kgsae\LocalCache\Roaming\io.github.2musime.textaudible\</code></li>
+      </ul>
+    </blockquote>
+    <p>Publish the approved version in the app and here at the same time, then remove this notice.</p>
+  </Todo>
+
+  <Content />
+
+  <section slot="after" class="site-privacy" aria-labelledby="about-this-website">
+    <h2 id="about-this-website">About this website</h2>
+    <Todo as="p">Pending owner approval. This section is not part of the application's Privacy Policy above.</Todo>
+    <p>This section covers the website textaudible.github.io only. The policy above covers the Textaudible application.</p>
+    <ul>
+      <li>The website is hosted on GitHub Pages.</li>
+      <li>It uses no cookies, analytics, trackers, advertising or forms. It loads nothing from other websites.</li>
+      <li>GitHub may log visitors' IP addresses for security purposes. This is covered by the <a href={links.githubPrivacy}>GitHub Privacy Statement</a>.</li>
+    </ul>
+    <p>Questions: <a href={`mailto:${product.email}`}>{product.email}</a></p>
+  </section>
+</Legal>
