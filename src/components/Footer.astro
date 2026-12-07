@@ -3,15 +3,14 @@ import { product, links } from '../data/site';
 ---
 <footer class="site-footer">
   <div class="container">
+    <div class="footer-top">
+      <a class="brand" href="/">
+        <img src="/assets/apple-touch-icon.png" alt="" width="24" height="24" />
+        <span>{product.name}</span>
+      </a>
+      <p class="footer-promise">{product.promise}</p>
+    </div>
     <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/">
-          <img src="/assets/apple-touch-icon.png" alt="" width="32" height="32" />
-          <span>{product.name}</span>
-        </a>
-        <p>{product.promise}</p>
-        <p>Contact: <a href={`mailto:${product.email}`}>{product.email}</a></p>
-      </div>
       <nav aria-label="Product">
         <h2 class="footer-heading">Product</h2>
         <ul>
@@ -38,7 +37,14 @@ import { product, links } from '../data/site';
           <li><a href={links.issues}>Report a problem</a></li>
         </ul>
       </nav>
+      <div>
+        <h2 class="footer-heading">Contact</h2>
+        <p><a href={`mailto:${product.email}`}>{product.email}</a></p>
+      </div>
     </div>
-    <p class="footer-bottom">{product.copyright}. Textaudible version {product.version}.</p>
+    <div class="footer-bottom">
+      <p>{product.copyright}.</p>
+      <p>Textaudible {product.version} for Windows and Linux.</p>
+    </div>
   </div>
 </footer>
