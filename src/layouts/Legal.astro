@@ -17,13 +17,17 @@ interface Props {
 const { title, description, sourcePath, docName, headings } = Astro.props;
 const path = Astro.url.pathname;
 const toc = headings.filter((h) => h.depth === 2);
-const others = legalDocs.filter((d) => d.href !== path);
 ---
 <Base title={title} description={description}>
-  <div class="page-band">
+  <div class="legal-hero">
     <div class="container">
       <p class="eyebrow">Legal</p>
-      <p class="band-note">The {docName} that comes with Textaudible {product.version}, shown here in full.</p>
+      <nav class="segmented" aria-label="Legal documents">
+        {legalDocs.map((d) => (
+          <a href={d.href} aria-current={d.href === path ? 'page' : undefined}>{d.label}</a>
+        ))}
+      </nav>
+      <p class="legal-hero-note">The {docName} that comes with Textaudible {product.version}, shown here in full.</p>
     </div>
   </div>
   <div class="container legal-layout">
@@ -35,11 +39,11 @@ const others = legalDocs.filter((d) => d.href !== path);
           <slot name="toc-extra" />
         </ol>
       </nav>
-      <nav class="toc" aria-label="Other documents">
-        <h2 class="toc-heading">Other documents</h2>
+      <nav class="toc" aria-label="Related">
+        <h2 class="toc-heading">Related</h2>
         <ul>
-          {others.map((d) => <li><a href={d.href}>{d.label}</a></li>)}
           <li><a href="/licenses/">Third-party licences</a></li>
+          <li><a href="/contacts/">Support and contact</a></li>
         </ul>
       </nav>
     </aside>
