@@ -1,0 +1,15 @@
+---
+/**
+ * A visible note for the owner. Every one carries class="todo" so they can all be found
+ * by searching the built site. Remove each one when its action is done.
+ */
+interface Props {
+  title?: string;
+  as?: 'div' | 'aside' | 'p';
+}
+const { title, as: Tag = 'div' } = Astro.props;
+---
+<Tag class="todo" role="note">
+  {title && <p class="todo-title"><strong>{title}</strong></p>}
+  <slot />
+</Tag>
