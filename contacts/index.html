@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Contact and support | Textaudible</title>
+<meta name="description" content="Get help with Textaudible: contact by email, report a problem on GitHub, and answers to common questions.">
+<link rel="canonical" href="https://textaudible.github.io/contacts/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Textaudible">
+<meta property="og:title" content="Contact and support | Textaudible">
+<meta property="og:description" content="Get help with Textaudible: contact by email, report a problem on GitHub, and answers to common questions.">
+<meta property="og:url" content="https://textaudible.github.io/contacts/">
+<meta property="og:image" content="https://textaudible.github.io/assets/logo-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="The Textaudible app icon">
+<meta name="theme-color" content="#0B3D91">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header on-dark">
+<div class="wrap header-inner">
+<a class="brand" href="/"><img src="/assets/apple-touch-icon.png" alt="" width="40" height="40"><span>Textaudible</span></a>
+<nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/contacts/" aria-current="page">Contact</a></li><li><a href="/privacy-policy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></nav>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<div class="wrap prose">
+<h1>Contact and support</h1>
+<p>Need help with Textaudible? Email <a href="mailto:tumusimedavid14@gmail.com">tumusimedavid14@gmail.com</a>.</p>
+
+<h2 id="what-to-include">What to include</h2>
+<p>To get a useful answer quickly, please include:</p>
+<ul>
+<li>the Textaudible version (shown on the About page in the app, for example 1.3.0);</li>
+<li>your Windows or Linux version, for example Windows 11 or Ubuntu 24.04;</li>
+<li>what you did, what you expected, and what happened instead, with the exact wording of any message.</li>
+</ul>
+<p>Please do not send your script unless it is needed to show the problem.</p>
+
+<h2 id="issues">Report a bug on GitHub</h2>
+<p>You can also report a problem or read known issues on <a href="https://github.com/2musime/textaudible/issues">GitHub Issues</a>. Anything you post there is public.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+
+<h3 id="engine">"The voice engine did not answer"</h3>
+<p>Press <strong>Restart voice engine</strong>. Your script is not lost.</p>
+
+<h3 id="too-long">"Too long to preview"</h3>
+<p>Preview is for single lines. Use <strong>Make the audio file</strong> for longer text. It shows progress and can be stopped.</p>
+
+<h3 id="slow">It is taking a long time</h3>
+<p>Look at the time left under the progress bar. Closing other programs helps more than anything else. You can press <strong>Stop</strong> at any time. With One file, what was made so far is kept.</p>
+
+<h3 id="file-exists">A file already exists</h3>
+<p>Textaudible will not replace a file unless you tick <strong>Replace files that are already there</strong>.</p>
+
+<h3 id="window">The window does not appear (Linux)</h3>
+<p>Textaudible needs your system's WebKit library. Install it and try again:</p>
+<ul>
+<li>Fedora: <code>sudo dnf install webkit2gtk4.1</code></li>
+<li>Ubuntu: <code>sudo apt install libwebkit2gtk-4.1-0</code></li>
+</ul>
+
+<h3 id="offline">How can I check that it works offline?</h3>
+<p>Textaudible has no network access, and you can check this yourself. On Linux, close it, then start it with the network taken away:</p>
+<p><code>unshare -rn --map-user=$(id -u) textaudible-app</code></p>
+<p>It should work exactly as usual.</p>
+
+<h3 id="settings">Where are my settings kept?</h3>
+<p>Your settings and pronunciation list are kept in the app's data folder. On Linux, that is <code>~/.local/share/io.github.2musime.textaudible/</code>. On Windows, the Settings page in the app shows the exact folder.</p>
+<p>Your script is not saved unless you save it (<strong>Save</strong> above the editor, or Ctrl + S), or turn on <strong>Remember my script between sessions</strong> in Settings. Audio goes only to the folder you choose.</p>
+
+<h3 id="update">How do I update?</h3>
+<p>Textaudible never updates itself. To update, install the new version over the old one. Your settings stay.</p>
+
+<h3 id="uninstall">How do I uninstall it?</h3>
+<ul>
+<li>Fedora: <code>sudo dnf remove textaudible</code></li>
+<li>Ubuntu: <code>sudo apt remove textaudible</code></li>
+<li>Windows: open <strong>Settings</strong>, <strong>Apps</strong>, <strong>Installed apps</strong>, find Textaudible, and choose <strong>Uninstall</strong>.</li>
+</ul>
+<p>To remove your settings and pronunciations too, delete the data folder shown under <a href="#settings">Where are my settings kept?</a></p>
+</div>
+</main>
+<footer class="site-footer on-dark">
+<div class="wrap">
+<nav aria-label="Footer"><ul>
+<li><a href="/privacy-policy/">Privacy</a></li>
+<li><a href="/terms/">Terms</a></li>
+<li><a href="/acceptable-use/">Acceptable Use</a></li>
+<li><a href="/contacts/">Support and contact</a></li>
+<li><a href="/licenses/">Licences</a></li>
+</ul></nav>
+<p>Contact: <a href="mailto:tumusimedavid14@gmail.com">tumusimedavid14@gmail.com</a></p>
+<p>Copyright 2026 David TUMUSIME</p>
+</div>
+</footer>
+</body>
+</html>
