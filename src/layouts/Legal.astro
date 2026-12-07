@@ -1,0 +1,58 @@
+---
+/**
+ * Shows one legal document from src/legal/. The Markdown is rendered as it is:
+ * no words are added, removed or changed inside <article class="legal-doc">.
+ * Anything the website adds goes outside that element.
+ */
+import Base from './Base.astro';
+import { legalDocs, links, product } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  sourcePath: string;
+  docName: string;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { title, description, sourcePath, docName, headings } = Astro.props;
+const path = Astro.url.pathname;
+const toc = headings.filter((h) => h.depth === 2);
+const others = legalDocs.filter((d) => d.href !== path);
+---
+<Base title={title} description={description}>
+  <div class="page-band">
+    <div class="container">
+      <p class="eyebrow">Legal</p>
+      <p class="band-note">The {docName} that comes with Textaudible {product.version}, shown here in full.</p>
+    </div>
+  </div>
+  <div class="container legal-layout">
+    <aside class="legal-aside" aria-label="On this page">
+      <nav class="toc" aria-label="On this page">
+        <h2 class="toc-heading">On this page</h2>
+        <ol>
+          {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+          <slot name="toc-extra" />
+        </ol>
+      </nav>
+      <nav class="toc" aria-label="Other documents">
+        <h2 class="toc-heading">Other documents</h2>
+        <ul>
+          {others.map((d) => <li><a href={d.href}>{d.label}</a></li>)}
+          <li><a href="/licenses/">Third-party licences</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <div class="legal-main">
+      <slot name="before" />
+      <article class="legal-doc prose">
+        <slot />
+      </article>
+      <p class="source-note">
+        Source: <a href={links.source(sourcePath)}>{sourcePath}</a> in the Textaudible repository at tag {links.tag}.
+        <a href="#main">Back to top</a>
+      </p>
+      <slot name="after" />
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { links } from '../data/site';
+---
+<Base
+  title="Third-party licences | Textaudible"
+  description="Textaudible includes open-source components and the Kokoro-82M voice model. Find their licences and attributions here."
+>
+  <div class="page-band">
+    <div class="container">
+      <p class="eyebrow">Legal</p>
+      <h1>Third-party licences</h1>
+      <p class="band-note">Textaudible includes open-source components made by others, and the Kokoro-82M voice model. These are published under their own licences.</p>
+    </div>
+  </div>
+  <div class="container section-tight prose-width">
+    <p>The full list, with each component's licence and the required attributions, is in these files in the Textaudible repository at tag {links.tag}:</p>
+    <ul class="link-cards">
+      <li>
+        <a class="card link-card" href={links.thirdParty}>
+          <Icon name="doc" size={28} />
+          <span><strong>THIRD_PARTY_LICENSES.md</strong><br />Every bundled component, its licence and attributions.</span>
+        </a>
+      </li>
+      <li>
+        <a class="card link-card" href={links.licencesDir}>
+          <Icon name="voices" size={28} />
+          <span><strong>docs/licences/</strong><br />The licence record for the voices.</span>
+        </a>
+      </li>
+    </ul>
+    <p>THIRD_PARTY_LICENSES.md is also installed with the app and shown on its About page.</p>
+    <p>Textaudible itself is used under its <a href="/terms/">Terms of Use</a>.</p>
+  </div>
+</Base>
