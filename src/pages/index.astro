@@ -3,54 +3,110 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Todo from '../components/Todo.astro';
 import {
-  product, links, features, steps, limitations, packages, requirements, STORE_LIVE,
+  product, links, features, steps, limitations, packages, requirements, downloadChoices, STORE_LIVE,
 } from '../data/site';
 
-const screenshots = [
-  { name: 'Studio', caption: 'Studio, where you write a script and make the audio.' },
-  { name: 'Pronunciations', caption: 'Pronunciations, where you teach it names and brands.' },
-  { name: 'Recordings', caption: 'Recordings, the audio files in your save folder.' },
-];
+const hrefFor = (key: string) => (key === 'store' ? links.store : links.releases);
 ---
 <Base
   title="Textaudible: offline text-to-speech for content creators"
   description="Textaudible turns written scripts into spoken audio entirely on your own computer. Offline, free, with no account. For Windows and Linux."
 >
+  <!-- Hero -->
   <section class="hero" aria-labelledby="page-title">
     <div class="container hero-inner">
-      <div class="hero-text">
-        <p class="hero-badge">Version {product.version} for Windows and Linux</p>
-        <h1 id="page-title">Textaudible</h1>
-        <p class="hero-promise">{product.promise}</p>
-        <p class="hero-lead">{product.summary} Your scripts never leave it.</p>
-        <div class="btn-row">
-          <a class="btn btn-light" href={links.store}><Icon name="windows" size={20} /> Get it from the Microsoft Store</a>
-          <a class="btn btn-ghost" href={links.releases}><Icon name="download" size={20} /> Download from GitHub</a>
-        </div>
-        {!STORE_LIVE && (
-          <Todo>TODO: The Microsoft Store listing is not live yet. The Store button works once the app is published. Then set STORE_LIVE to true in src/data/site.ts.</Todo>
-        )}
-        <ul class="hero-points" aria-label="At a glance">
-          <li><Icon name="check" size={18} /> Free</li>
-          <li><Icon name="check" size={18} /> No account</li>
-          <li><Icon name="check" size={18} /> No subscription, advertising or in-app purchases</li>
-        </ul>
+      <img class="hero-icon" src="/assets/logo-512.png" alt="The Textaudible app icon: a shield with a tick, inside sound waves" width="128" height="128" />
+      <h1 id="page-title">Textaudible</h1>
+      <p class="hero-promise">{product.promise}</p>
+      <p class="hero-lead">Offline, on-device AI text-to-speech for content creators. Turn written scripts into spoken audio. Your words never leave your computer.</p>
+      <div class="btn-row btn-row-center">
+        <a class="btn btn-light btn-lg" href={links.store}>Get it from the Microsoft Store</a>
+        <a class="link-more link-light" href="#download">More download options <Icon name="chevron" size={18} /></a>
       </div>
-      <div class="hero-art">
-        <img src="/assets/logo-512.png" alt="The Textaudible app icon: a shield with a tick, inside sound waves" width="320" height="320" />
+      <p class="hero-fine">Free. No account, subscription, advertising or in-app purchases.</p>
+      {!STORE_LIVE && (
+        <Todo>TODO: The Microsoft Store listing is not live yet. The Store button works once the app is published. Then set STORE_LIVE to true in src/data/site.ts.</Todo>
+      )}
+    </div>
+  </section>
+
+  <!-- Product showcase -->
+  <div class="container showcase">
+    <figure class="window reveal">
+      <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>Textaudible</b></div>
+      <div class="window-body">
+        <Todo>TODO: screenshot of Studio. Save it in public/assets/ and replace this box with an image that has alt text.</Todo>
+      </div>
+      <figcaption>Studio, where you write a script and make the audio.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Three promises -->
+  <section class="section section-tight" aria-labelledby="promises">
+    <h2 id="promises" class="visually-hidden">At a glance</h2>
+    <ul class="container promises">
+      <li class="reveal"><span class="promise-icon"><Icon name="lock" size={26} /></span><h3>Private</h3><p>Scripts stay on your computer. Nothing is sent anywhere.</p></li>
+      <li class="reveal"><span class="promise-icon"><Icon name="offline" size={26} /></span><h3>Offline</h3><p>Works with no internet connection, from the first launch.</p></li>
+      <li class="reveal"><span class="promise-icon"><Icon name="gift" size={26} /></span><h3>Free</h3><p>No account, subscription, advertising or in-app purchases.</p></li>
+    </ul>
+  </section>
+
+  <!-- Features: bento grid -->
+  <section class="section section-alt" aria-labelledby="features">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Features</p>
+        <h2 id="features">Everything a script needs.<br /><span class="muted">Nothing it does not.</span></h2>
+      </header>
+      <ul class="bento">
+        {features.map((f) => (
+          <li class={`tile tile-${f.size} reveal ${f.tone === 'brand' ? 'tile-brand' : ''}`}>
+            <span class="tile-icon"><Icon name={f.icon} size={24} /></span>
+            {f.stat && <p class="tile-stat" aria-hidden="true"><span>{f.stat.value}</span></p>}
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            {f.chips && (
+              <ul class="chips" aria-label={`${f.title}: options`}>
+                {f.chips.map((c) => <li>{c}</li>)}
+              </ul>
+            )}
+            {f.example && (
+              <p class="example">
+                <span class="example-word">{f.example.from}</span>
+                <Icon name="arrow" size={18} />
+                <span class="example-say">"{f.example.to}"</span>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <div class="closer-look">
+        {['Pronunciations', 'Recordings'].map((name) => (
+          <figure class="window window-sm reveal">
+            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>{name}</b></div>
+            <div class="window-body">
+              <Todo>TODO: screenshot of {name}.</Todo>
+            </div>
+            <figcaption>
+              {name === 'Pronunciations' ? 'Pronunciations, where you teach it names and brands.' : 'Recordings, the audio files in your save folder.'}
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>
 
+  <!-- How it works -->
   <section class="section" aria-labelledby="how">
     <div class="container">
-      <div class="section-head">
+      <header class="section-head reveal">
         <p class="eyebrow">How it works</p>
-        <h2 id="how">From script to audio file in four steps</h2>
-      </div>
+        <h2 id="how">From script to sound in four steps.</h2>
+      </header>
       <ol class="steps">
         {steps.map((s, i) => (
-          <li class="step">
+          <li class="step reveal">
             <span class="step-num" aria-hidden="true">{i + 1}</span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
@@ -60,136 +116,107 @@ const screenshots = [
     </div>
   </section>
 
-  <section class="section section-soft" aria-labelledby="features">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Features</p>
-        <h2 id="features">Made for people who write scripts</h2>
-        <p>Everything runs on your own computer, from the first line you hear to the finished file.</p>
-      </div>
-      <ul class="feature-grid">
-        {features.map((f) => (
-          <li class="feature">
-            <span class="feature-icon"><Icon name={f.icon} /></span>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="screenshots">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Screenshots</p>
-        <h2 id="screenshots">A look at the app</h2>
-      </div>
-      <div class="shots">
-        {screenshots.map((s) => (
-          <figure class="shot">
-            <Todo>TODO: screenshot of {s.name}. Save it in public/assets/ and replace this box with an image that has alt text.</Todo>
-            <figcaption>{s.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-dark" aria-labelledby="privacy">
-    <div class="container split">
-      <div>
+  <!-- Privacy -->
+  <section class="section section-brand" aria-labelledby="privacy">
+    <div class="container privacy-inner">
+      <header class="section-head reveal">
         <p class="eyebrow">Privacy</p>
-        <h2 id="privacy">Private by design, and you can check it</h2>
-        <p>Textaudible has no accounts, no analytics, no crash reporting and no advertising. Speech is made on your own processor. The app is built without permission to make network connections, so nothing is sent anywhere.</p>
-        <div class="btn-row">
-          <a class="btn btn-light" href="/privacy-policy/">Read the Privacy Policy</a>
-          <a class="btn btn-ghost" href="/contacts/#offline">Check that it works offline</a>
-        </div>
-      </div>
-      <ul class="check-list" aria-label="What Textaudible does not do">
-        <li><Icon name="shield" /> No network permission</li>
-        <li><Icon name="shield" /> No account or sign-in</li>
-        <li><Icon name="shield" /> No analytics or crash reporting</li>
-        <li><Icon name="shield" /> No update check</li>
+        <h2 id="privacy">Your words stay yours.</h2>
+        <p>Speech is made on your own processor. The app is built without permission to make network connections, so nothing is sent anywhere. You can check this yourself.</p>
+      </header>
+      <ul class="privacy-list reveal" aria-label="What Textaudible does not have">
+        <li><Icon name="check" size={20} /> No network permission</li>
+        <li><Icon name="check" size={20} /> No account or sign-in</li>
+        <li><Icon name="check" size={20} /> No analytics or crash reporting</li>
+        <li><Icon name="check" size={20} /> No advertising</li>
+        <li><Icon name="check" size={20} /> No update check</li>
       </ul>
+      <div class="btn-row btn-row-center reveal">
+        <a class="link-more link-light" href="/privacy-policy/">Read the Privacy Policy <Icon name="chevron" size={18} /></a>
+        <a class="link-more link-light" href="/contacts/#offline">Check that it works offline <Icon name="chevron" size={18} /></a>
+      </div>
     </div>
   </section>
 
+  <!-- Limitations -->
   <section class="section" aria-labelledby="limits">
     <div class="container">
-      <div class="section-head">
+      <header class="section-head reveal">
         <p class="eyebrow">Good to know</p>
-        <h2 id="limits">What it does not do</h2>
-        <p>So you can decide before you download.</p>
-      </div>
-      <ul class="limit-grid">
+        <h2 id="limits">Honest about what it does not do.</h2>
+      </header>
+      <ul class="limits">
         {limitations.map((l) => (
-          <li class="limit">
-            <Icon name="info" />
-            <div><h3>{l.title}</h3><p>{l.text}</p></div>
-          </li>
+          <li class="reveal"><h3>{l.title}</h3><p>{l.text}</p></li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="section section-soft" aria-labelledby="download">
+  <!-- Download -->
+  <section class="section section-alt" aria-labelledby="download">
     <div class="container">
-      <div class="section-head">
+      <header class="section-head reveal">
         <p class="eyebrow">Download</p>
-        <h2 id="download">Get Textaudible {product.version}</h2>
-        <p>Free. The download includes the speech engine and voices, so it works offline from the first launch.</p>
-      </div>
-      <div class="download-grid">
-        <div class="card card-featured">
-          <span class="card-icon"><Icon name="windows" size={28} /></span>
-          <h3>Windows: Microsoft Store</h3>
-          <p>For Windows 10 and 11, 64-bit (x64).</p>
-          <a class="btn btn-primary" href={links.store}>Get it from the Microsoft Store</a>
-        </div>
-        <div class="card">
-          <span class="card-icon"><Icon name="linux" size={28} /></span>
-          <h3>Windows and Linux: GitHub</h3>
-          <p>The Windows installer, and Linux .deb, .rpm and AppImage packages.</p>
-          <a class="btn btn-outline" href={links.releases}>Go to GitHub releases</a>
-        </div>
-      </div>
+        <h2 id="download">Get Textaudible {product.version}.</h2>
+        <p>Free. The speech engine and voices are included, so it works offline from the first launch.</p>
+      </header>
 
-      <div class="table-wrap">
-        <table>
-          <caption>Files on GitHub releases</caption>
-          <thead><tr><th scope="col">For</th><th scope="col">File</th><th scope="col">Size</th></tr></thead>
-          <tbody>
-            {packages.map((p) => (
-              <tr><td>{p.platform}</td><td><code>{p.file}</code></td><td>{p.size}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="notes">
-        <p><strong>Check your download.</strong> Each release includes a SHA256SUMS file, so you can check the file before you install it. Step-by-step instructions are in <a href={links.install}>INSTALL.md</a>.</p>
-        <p><strong>Windows installer from GitHub.</strong> It is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Choose More info, then Run anyway.</p>
-      </div>
-
-      <h3 id="requirements" class="sub-head">System requirements</h3>
-      <dl class="req-list">
-        {requirements.map((r) => (
-          <div><dt>{r.label}</dt><dd>{r.value}</dd></div>
+      <ul class="choices">
+        {downloadChoices.map((c, i) => (
+          <li class={`choice reveal ${i === 0 ? 'choice-main' : ''}`}>
+            <span class="tile-icon"><Icon name={c.icon} size={26} /></span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <p class="choice-meta">{c.meta}</p>
+            <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={hrefFor(c.href)}>{c.cta}</a>
+            {c.id === 'windows' && (
+              <p class="choice-note">The installer is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Choose More info, then Run anyway.</p>
+            )}
+          </li>
         ))}
-      </dl>
+      </ul>
+
+      <div class="disclosures">
+        <details class="disclosure">
+          <summary>All files and sizes <Icon name="chevronDown" size={20} /></summary>
+          <div class="disclosure-body">
+            <div class="table-wrap">
+              <table>
+                <caption class="visually-hidden">Files on GitHub releases</caption>
+                <thead><tr><th scope="col">For</th><th scope="col">File</th><th scope="col">Size</th></tr></thead>
+                <tbody>
+                  {packages.map((p) => (
+                    <tr><td>{p.platform}</td><td><code>{p.file}</code></td><td>{p.size}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="small">Each release includes a SHA256SUMS file, so you can check your download before you install it. Step-by-step instructions are in <a href={links.install}>INSTALL.md</a>.</p>
+          </div>
+        </details>
+        <details class="disclosure" id="requirements">
+          <summary>System requirements <Icon name="chevronDown" size={20} /></summary>
+          <div class="disclosure-body">
+            <dl class="req-list">
+              {requirements.map((r) => (
+                <div><dt>{r.label}</dt><dd>{r.value}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
+  <!-- Help -->
   <section class="section" aria-labelledby="help">
-    <div class="container cta-band">
-      <div>
-        <h2 id="help">Questions or problems?</h2>
-        <p>Read the answers to common questions, or email the publisher, {product.publisher}.</p>
-      </div>
-      <div class="btn-row">
+    <div class="container final reveal">
+      <h2 id="help">Questions? Help is one email away.</h2>
+      <p>Read the answers to common questions, or write to the publisher, {product.publisher}.</p>
+      <div class="btn-row btn-row-center">
         <a class="btn btn-primary" href="/contacts/">Get support</a>
-        <a class="btn btn-outline" href={links.repo}><Icon name="code" size={20} /> Source code</a>
+        <a class="link-more" href={links.repo}>View the source code <Icon name="chevron" size={18} /></a>
       </div>
     </div>
   </section>

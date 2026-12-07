@@ -55,18 +55,40 @@ export const supportMailto = (() => {
   return `mailto:${product.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 })();
 
-/** From src/content/help.md and src/voices.ts. */
-export const features = [
-  { icon: 'offline', title: 'Works fully offline', text: 'Your scripts never leave your computer. The app has no network permission at all.' },
-  { icon: 'voices', title: 'Six English voices', text: 'Four American English and two British English voices.' },
-  { icon: 'play', title: 'Hear any line first', text: 'Listen to a single line straight away, before you render the whole script.' },
-  { icon: 'clock', title: 'Know before you start', text: 'See how long the finished speech will be, and roughly how long it will take to make.' },
-  { icon: 'length', title: 'Full script or a sample', text: 'Make the whole script, or a 1, 3 or 5 minute sample.' },
-  { icon: 'files', title: 'One file or many', text: 'Save one file, or a separate numbered file for each line.' },
-  { icon: 'sliders', title: 'Your pace', text: 'Adjust the speaking speed and the pause after each line.' },
-  { icon: 'book', title: 'Pronunciation list', text: 'Teach it how to say names and brands once. It applies to every script.' },
-  { icon: 'wave', title: 'Standard audio', text: 'WAV output, 24 kHz mono, that opens in any audio or video editor.' },
-  { icon: 'doc', title: 'Plain text scripts', text: 'Open and save scripts as .txt or .md files.' },
+/**
+ * From src/content/help.md and src/voices.ts.
+ * size: width of the tile in the 6-column bento grid. chips and example are small visual details,
+ * and every one is a fact from help.md (the Shopify example is the one help.md uses).
+ */
+export interface Feature {
+  icon: string;
+  title: string;
+  text: string;
+  size: 2 | 3 | 4;
+  tone?: 'brand';
+  stat?: { value: string };
+  chips?: readonly string[];
+  example?: { from: string; to: string };
+}
+
+export const features: readonly Feature[] = [
+  { icon: 'offline', title: 'Works fully offline', text: 'Your scripts never leave your computer. The app has no network permission at all.', size: 4, tone: 'brand' },
+  { icon: 'voices', title: 'Six English voices', text: 'Four American English and two British English voices.', size: 2, stat: { value: '6' } },
+  { icon: 'play', title: 'Hear any line first', text: 'Listen to a single line straight away, before you render the whole script.', size: 2, chips: ['Ctrl + Enter'] },
+  { icon: 'clock', title: 'Know before you start', text: 'See how long the finished speech will be, and roughly how long it will take to make.', size: 2 },
+  { icon: 'length', title: 'Full script or a sample', text: 'Make the whole script, or a sample of the opening.', size: 2, chips: ['Full script', '1 min', '3 min', '5 min'] },
+  { icon: 'book', title: 'Pronunciation list', text: 'Teach it how to say names and brands once. It applies to every script.', size: 3, example: { from: 'Shopify', to: 'Shop if eye' } },
+  { icon: 'files', title: 'One file or many', text: 'Save one file, or a separate numbered file for each line.', size: 3, chips: ['One file', 'A file per line'] },
+  { icon: 'sliders', title: 'Your pace', text: 'Adjust the speaking speed and the pause after each line.', size: 2 },
+  { icon: 'wave', title: 'Standard audio', text: 'Opens in any audio or video editor.', size: 2, chips: ['WAV', '24 kHz', 'mono'] },
+  { icon: 'doc', title: 'Plain text scripts', text: 'Open and save your scripts as plain text.', size: 2, chips: ['.txt', '.md'] },
+];
+
+/** Download choices on the home page. From docs/INSTALL.md. */
+export const downloadChoices = [
+  { id: 'store', icon: 'windows', title: 'Microsoft Store', text: 'For Windows 10 and 11, 64-bit (x64).', meta: 'Installs from the Store', cta: 'Get it from the Microsoft Store', href: 'store' },
+  { id: 'windows', icon: 'download', title: 'Windows installer', text: 'The setup file for Windows 10 and 11, 64-bit (x64).', meta: 'about 510 MB, from GitHub', cta: 'Download from GitHub', href: 'releases' },
+  { id: 'linux', icon: 'linux', title: 'Linux', text: 'A .deb, .rpm or AppImage package for 64-bit Linux.', meta: '323 MB to 401 MB, from GitHub', cta: 'Download from GitHub', href: 'releases' },
 ] as const;
 
 /** From src/content/help.md, "Getting started". */
