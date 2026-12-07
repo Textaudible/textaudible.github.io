@@ -1,0 +1,14 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { Content, getHeadings } from '../legal/LICENSE.md';
+---
+<Legal
+  title="Terms of Use | Textaudible"
+  description="The Textaudible Terms of Use: the licence under which you may install and use Textaudible."
+  sourcePath="LICENSE.md"
+  docName="Terms of Use"
+  headings={getHeadings()}
+>
+  <Content />
+  <p slot="after" class="aside-note">The third-party components mentioned in section 4 are listed on the <a href="/licenses/">Licences</a> page.</p>
+</Legal>
