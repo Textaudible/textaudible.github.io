@@ -45,9 +45,11 @@ The files in `src/legal/` are exact copies from the app repository. Never edit t
 
 ## Branches and deployment
 
-- `feat/*`, `fix/*`, `docs/*` and `chore/*` branches start from `develop`.
-- `develop` collects finished work. CI builds and checks it.
 - `main` is production. Every push to `main` is built, checked and deployed to GitHub Pages by `.github/workflows/site.yml`.
+- `develop` collects finished work. CI builds and checks it.
+- Work branches (`feat/`, `fix/`, `docs/`, `chore/` and others) start from `develop` and return to it by pull request.
+
+The full workflow, branch names and commit messages are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 GitHub Pages must be set to deploy from GitHub Actions: **Settings, Pages, Build and deployment, Source: GitHub Actions**.
 

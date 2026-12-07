@@ -1,0 +1,49 @@
+# Checks that every pull request follows CONTRIBUTING.md:
+# - into main: only from develop (a release) or hotfix/*
+# - into develop: only from a typed work branch, or from main after a hotfix
+# - the title follows Conventional Commits
+name: Branch policy
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  policy:
+    name: Branch policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch names and title
+        # Values come in through env, never pasted into the script, so a PR title cannot inject commands.
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          ok=true
+          work='^(feat|fix|docs|chore|refactor|style|ci|perf|test|build)/[a-z0-9][a-z0-9._-]*$'
+          hotfix='^hotfix/[a-z0-9][a-z0-9._-]*$'
+          title='^(feat|fix|docs|chore|refactor|style|ci|perf|test|build|revert|release)(\([a-z0-9-]+\))?!?: .+'
+
+          case "$BASE" in
+            main)
+              if [[ "$HEAD" != "develop" && ! "$HEAD" =~ $hotfix ]]; then
+                echo "::error::Pull requests into main must come from develop (a release) or a hotfix/ branch. This one comes from '$HEAD'."
+                ok=false
+              fi ;;
+            develop)
+              if [[ "$HEAD" != "main" && ! "$HEAD" =~ $work ]]; then
+                echo "::error::Branch '$HEAD' must be named <type>/<description>, for example feat/new-page. Types: feat fix docs chore refactor style ci perf test build."
+                ok=false
+              fi ;;
+          esac
+
+          if [[ ! "$TITLE" =~ $title ]]; then
+            echo "::error::Title '$TITLE' must follow '<type>: <brief summary>', for example 'feat: add screenshots'."
+            ok=false
+          fi
+
+          $ok && echo "Branch '$HEAD' into '$BASE' with title '$TITLE': OK"
+          $ok
