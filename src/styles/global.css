@@ -266,6 +266,9 @@ main:focus { outline: none; }
 .window-body .todo { max-width: 28rem; text-align: center; }
 .window figcaption { padding: 0.85rem 1.25rem 1rem; font-size: 0.875rem; color: var(--text-2); text-align: center; border-top: 1px solid var(--hairline); }
 .window-sm .window-body { aspect-ratio: 4 / 3; }
+/* Real screenshots: shown at their natural shape, edge to edge inside the frame. */
+.window-shot { background: #FFFFFF; }
+.window-shot img { width: 100%; height: auto; }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(4.5rem, 10vw, 7.5rem) 0; }
