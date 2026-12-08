@@ -7,6 +7,22 @@ import {
 } from '../data/site';
 
 const hrefFor = (key: string) => (key === 'store' ? links.store : links.releases);
+
+/** Screenshots of Textaudible 1.3.0, cropped from the app window. Files in public/assets/screenshots/. */
+const closerLook = [
+  {
+    name: 'Pronunciations',
+    file: 'pronunciations',
+    caption: 'Pronunciations, where you teach it names and brands.',
+    alt: 'The Pronunciations page of Textaudible: a Word field containing "Textaudible", a Sounds like field containing "text audible", and Listen and Save buttons.',
+  },
+  {
+    name: 'Recordings',
+    file: 'recordings',
+    caption: 'Recordings, the audio files in your save folder.',
+    alt: 'The Recordings page of Textaudible: an audio player, and one WAV recording in the save folder with its length, size and time.',
+  },
+];
 ---
 <Base
   title="Textaudible: offline text-to-speech for content creators"
@@ -34,8 +50,15 @@ const hrefFor = (key: string) => (key === 'store' ? links.store : links.releases
   <div class="container showcase">
     <figure class="window reveal">
       <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>Textaudible</b></div>
-      <div class="window-body">
-        <Todo>TODO: screenshot of Studio. Save it in public/assets/ and replace this box with an image that has alt text.</Todo>
+      <div class="window-shot">
+        <img
+          src="/assets/screenshots/studio-1440.webp"
+          srcset="/assets/screenshots/studio-800.webp 800w, /assets/screenshots/studio-1440.webp 1440w"
+          sizes="(max-width: 70rem) 100vw, 67rem"
+          width="1440" height="783"
+          fetchpriority="high"
+          alt="The Studio page of Textaudible: a script editor on the left, and settings on the right for voice (Bella, US), speed, length (a 5 minute sample) and save folder. The status reads: Offline, nothing leaves this machine."
+        />
       </div>
       <figcaption>Studio, where you write a script and make the audio.</figcaption>
     </figure>
@@ -82,15 +105,20 @@ const hrefFor = (key: string) => (key === 'store' ? links.store : links.releases
       </ul>
 
       <div class="closer-look">
-        {['Pronunciations', 'Recordings'].map((name) => (
+        {closerLook.map((shot) => (
           <figure class="window window-sm reveal">
-            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>{name}</b></div>
-            <div class="window-body">
-              <Todo>TODO: screenshot of {name}.</Todo>
+            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>{shot.name}</b></div>
+            <div class="window-shot">
+              <img
+                src={`/assets/screenshots/${shot.file}-760.webp`}
+                srcset={`/assets/screenshots/${shot.file}-480.webp 480w, /assets/screenshots/${shot.file}-760.webp 760w`}
+                sizes="(max-width: 36rem) 100vw, 33rem"
+                width="760" height="470"
+                loading="lazy" decoding="async"
+                alt={shot.alt}
+              />
             </div>
-            <figcaption>
-              {name === 'Pronunciations' ? 'Pronunciations, where you teach it names and brands.' : 'Recordings, the audio files in your save folder.'}
-            </figcaption>
+            <figcaption>{shot.caption}</figcaption>
           </figure>
         ))}
       </div>
