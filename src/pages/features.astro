@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { features } from '../data/site';
+
+/** Screenshots of Textaudible 1.3.0, cropped from the app window. Files in public/assets/screenshots/. */
+const closerLook = [
+  {
+    name: 'Pronunciations',
+    file: 'pronunciations',
+    caption: 'Pronunciations, where you teach it names and brands.',
+    alt: 'The Pronunciations page of Textaudible: a Word field containing "Textaudible", a Sounds like field containing "text audible", and Listen and Save buttons.',
+  },
+  {
+    name: 'Recordings',
+    file: 'recordings',
+    caption: 'Recordings, the audio files in your save folder.',
+    alt: 'The Recordings page of Textaudible: an audio player, and one WAV recording in the save folder with its length, size and time.',
+  },
+];
+---
+<Base
+  title="Features | Textaudible"
+  description="What Textaudible can do: six English voices, offline speech, a pronunciation list, samples, and standard WAV audio. For Windows and Linux."
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <p class="eyebrow">Features</p>
+      <h1 id="page-title">Everything a script needs.<br /><span class="muted">Nothing it does not.</span></h1>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-label="All features">
+    <div class="container">
+      <ul class="bento">
+        {features.map((f) => (
+          <li class={`tile tile-${f.size} reveal ${f.tone === 'brand' ? 'tile-brand' : ''}`}>
+            <span class="tile-icon"><Icon name={f.icon} size={24} /></span>
+            {f.stat && <p class="tile-stat" aria-hidden="true"><span>{f.stat.value}</span></p>}
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+            {f.chips && (
+              <ul class="chips" aria-label={`${f.title}: options`}>
+                {f.chips.map((c) => <li>{c}</li>)}
+              </ul>
+            )}
+            {f.example && (
+              <p class="example">
+                <span class="example-word">{f.example.from}</span>
+                <Icon name="arrow" size={18} />
+                <span class="example-say">"{f.example.to}"</span>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <div class="closer-look">
+        {closerLook.map((shot) => (
+          <figure class="window window-sm reveal">
+            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>{shot.name}</b></div>
+            <div class="window-shot">
+              <img
+                src={`/assets/screenshots/${shot.file}-760.webp`}
+                srcset={`/assets/screenshots/${shot.file}-480.webp 480w, /assets/screenshots/${shot.file}-760.webp 760w`}
+                sizes="(max-width: 36rem) 100vw, 33rem"
+                width="760" height="470"
+                loading="lazy" decoding="async"
+                alt={shot.alt}
+              />
+            </div>
+            <figcaption>{shot.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="get">
+    <div class="container final reveal">
+      <h2 id="get">Ready to try it?</h2>
+      <p>Free, with no account. Works offline from the first launch.</p>
+      <div class="btn-row btn-row-center">
+        <a class="btn btn-primary" href="/download/">Download Textaudible</a>
+      </div>
+    </div>
+  </section>
+</Base>
