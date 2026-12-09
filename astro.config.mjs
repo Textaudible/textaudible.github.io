@@ -16,7 +16,8 @@ export default defineConfig({
   // Old addresses from the first version of the site. Static pages with a meta refresh, no JavaScript.
   redirects: {
     '/privacy/': '/privacy-policy/',
-    '/support/': '/contacts/',
+    '/support/': '/contact/',
+    '/contacts/': '/contact/',
   },
   devToolbar: { enabled: false },
 });
