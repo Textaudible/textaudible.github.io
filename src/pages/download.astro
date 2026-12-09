@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { product, links, packages, requirements, downloadChoices } from '../data/site';
+
+const hrefFor = (key: string) => (key === 'store' ? links.store : links.releases);
+---
+<Base
+  title="Download | Textaudible"
+  description="Download Textaudible {product.version} for Windows or Linux. Free, from the Microsoft Store or GitHub releases."
+>
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      <p class="eyebrow">Download</p>
+      <h1 id="page-title">Get Textaudible {product.version}.</h1>
+      <p class="page-lead">Free. The speech engine and voices are included, so it works offline from the first launch.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-label="Download options">
+    <div class="container">
+      <ul class="choices">
+        {downloadChoices.map((c, i) => (
+          <li class={`choice reveal ${i === 0 ? 'choice-main' : ''}`}>
+            <span class="tile-icon"><Icon name={c.icon} size={26} /></span>
+            <h3>{c.title}</h3>
+            <p>{c.text}</p>
+            <p class="choice-meta">{c.meta}</p>
+            <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={hrefFor(c.href)}>{c.cta}</a>
+            {c.id === 'windows' && (
+              <p class="choice-note">The installer is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Choose More info, then Run anyway.</p>
+            )}
+          </li>
+        ))}
+      </ul>
+
+      <div class="disclosures">
+        <details class="disclosure">
+          <summary>All files and sizes <Icon name="chevronDown" size={20} /></summary>
+          <div class="disclosure-body">
+            <div class="table-wrap">
+              <table>
+                <caption class="visually-hidden">Files on GitHub releases</caption>
+                <thead><tr><th scope="col">For</th><th scope="col">File</th><th scope="col">Size</th></tr></thead>
+                <tbody>
+                  {packages.map((p) => (
+                    <tr><td>{p.platform}</td><td><code>{p.file}</code></td><td>{p.size}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="small">Each release includes a SHA256SUMS file, so you can check your download before you install it. Step-by-step instructions are in <a href={links.install}>INSTALL.md</a>.</p>
+          </div>
+        </details>
+        <details class="disclosure" id="requirements">
+          <summary>System requirements <Icon name="chevronDown" size={20} /></summary>
+          <div class="disclosure-body">
+            <dl class="req-list">
+              {requirements.map((r) => (
+                <div><dt>{r.label}</dt><dd>{r.value}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</Base>
