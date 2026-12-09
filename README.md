@@ -12,10 +12,10 @@ Built with [Astro](https://astro.build). The output is plain static HTML and CSS
 | `/privacy-policy/` | `src/pages/privacy-policy.astro`, text from `src/legal/PRIVACY.md` |
 | `/terms/` | `src/pages/terms.astro`, text from `src/legal/LICENSE.md` |
 | `/acceptable-use/` | `src/pages/acceptable-use.astro`, text from `src/legal/ACCEPTABLE-USE.md` |
-| `/contacts/` | `src/pages/contacts.astro` |
+| `/contact/` | `src/pages/contact.astro` |
 | `/licenses/` | `src/pages/licenses.astro` |
 | `404.html` | `src/pages/404.astro` |
-| `/privacy/`, `/support/` | Redirects, set in `astro.config.mjs` |
+| `/privacy/`, `/support/`, `/contacts/` | Redirects, set in `astro.config.mjs` |
 
 Product facts (version, features, requirements, links) live in one place: `src/data/site.ts`.
 
