@@ -7,6 +7,8 @@
  * 3. No page loads anything from another site, and no page has a script, frame or form.
  * 4. Every page has lang="en", one h1, alt text on every image, the contact email and the copyright line.
  * 5. No em or en dashes, and the product name is never spelled "TextAudible".
+ * 6. No link to this site has a # in it. The only exception is the skip link (#main), which keyboard
+ *    and screen reader users need to jump past the header (WCAG 2.4.1).
  *
  * Exits with code 1 if any check fails.
  */
@@ -139,6 +141,19 @@ for (const f of htmlFiles) {
   if (/TextAudible/.test(html)) { writing = false; fail(`${relative(DIST, f)}: "TextAudible" spelling`); }
 }
 if (writing) pass('no em or en dashes, no "TextAudible"');
+
+console.log('\n6. Links have no #');
+let hashFree = true;
+for (const f of htmlFiles) {
+  const html = readFileSync(f, 'utf8');
+  for (const [tag, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]*#[^"]*)"[^>]*>/g)) {
+    if (/^(https?:)?\/\//.test(href) && !href.includes('textaudible.github.io')) continue; // other sites
+    if (href === '#main' && /class="skip-link"/.test(tag)) continue;
+    hashFree = false;
+    fail(`${relative(DIST, f)}: link with #: ${href}`);
+  }
+}
+if (hashFree) pass('no # links, apart from the skip link');
 
 if (failures.length) {
   console.error(`\nFAILED (${failures.length}):`);

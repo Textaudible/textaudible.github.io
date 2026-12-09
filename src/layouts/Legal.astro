@@ -12,11 +12,9 @@ interface Props {
   description: string;
   sourcePath: string;
   docName: string;
-  headings: { depth: number; slug: string; text: string }[];
 }
-const { title, description, sourcePath, docName, headings } = Astro.props;
+const { title, description, sourcePath, docName } = Astro.props;
 const path = Astro.url.pathname;
-const toc = headings.filter((h) => h.depth === 2);
 ---
 <Base title={title} description={description}>
   <div class="legal-hero">
@@ -31,14 +29,7 @@ const toc = headings.filter((h) => h.depth === 2);
     </div>
   </div>
   <div class="container legal-layout">
-    <aside class="legal-aside" aria-label="On this page">
-      <nav class="toc" aria-label="On this page">
-        <h2 class="toc-heading">On this page</h2>
-        <ol>
-          {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-          <slot name="toc-extra" />
-        </ol>
-      </nav>
+    <aside class="legal-aside" aria-label="Related">
       <nav class="toc" aria-label="Related">
         <h2 class="toc-heading">Related</h2>
         <ul>
@@ -54,7 +45,6 @@ const toc = headings.filter((h) => h.depth === 2);
       </article>
       <p class="source-note">
         Source: <a href={links.source(sourcePath)}>{sourcePath}</a> in the Textaudible repository at tag {links.tag}.
-        <a href="#main">Back to top</a>
       </p>
       <slot name="after" />
     </div>

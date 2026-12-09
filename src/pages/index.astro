@@ -2,27 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Todo from '../components/Todo.astro';
-import {
-  product, links, features, steps, limitations, packages, requirements, downloadChoices, STORE_LIVE,
-} from '../data/site';
-
-const hrefFor = (key: string) => (key === 'store' ? links.store : links.releases);
-
-/** Screenshots of Textaudible 1.3.0, cropped from the app window. Files in public/assets/screenshots/. */
-const closerLook = [
-  {
-    name: 'Pronunciations',
-    file: 'pronunciations',
-    caption: 'Pronunciations, where you teach it names and brands.',
-    alt: 'The Pronunciations page of Textaudible: a Word field containing "Textaudible", a Sounds like field containing "text audible", and Listen and Save buttons.',
-  },
-  {
-    name: 'Recordings',
-    file: 'recordings',
-    caption: 'Recordings, the audio files in your save folder.',
-    alt: 'The Recordings page of Textaudible: an audio player, and one WAV recording in the save folder with its length, size and time.',
-  },
-];
+import { product, links, steps, limitations, STORE_LIVE } from '../data/site';
 ---
 <Base
   title="Textaudible: offline text-to-speech for content creators"
@@ -37,7 +17,7 @@ const closerLook = [
       <p class="hero-lead">Offline, on-device AI text-to-speech for content creators. Turn written scripts into spoken audio. Your words never leave your computer.</p>
       <div class="btn-row btn-row-center">
         <a class="btn btn-light btn-lg" href={links.store}>Get it from the Microsoft Store</a>
-        <a class="link-more link-light" href="#download">More download options <Icon name="chevron" size={18} /></a>
+        <a class="link-more link-light" href="/download/">More download options <Icon name="chevron" size={18} /></a>
       </div>
       <p class="hero-fine">Free. No account, subscription, advertising or in-app purchases.</p>
       {!STORE_LIVE && (
@@ -74,53 +54,13 @@ const closerLook = [
     </ul>
   </section>
 
-  <!-- Features: bento grid -->
+  <!-- Features -->
   <section class="section section-alt" aria-labelledby="features">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">Features</p>
-        <h2 id="features">Everything a script needs.<br /><span class="muted">Nothing it does not.</span></h2>
-      </header>
-      <ul class="bento">
-        {features.map((f) => (
-          <li class={`tile tile-${f.size} reveal ${f.tone === 'brand' ? 'tile-brand' : ''}`}>
-            <span class="tile-icon"><Icon name={f.icon} size={24} /></span>
-            {f.stat && <p class="tile-stat" aria-hidden="true"><span>{f.stat.value}</span></p>}
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
-            {f.chips && (
-              <ul class="chips" aria-label={`${f.title}: options`}>
-                {f.chips.map((c) => <li>{c}</li>)}
-              </ul>
-            )}
-            {f.example && (
-              <p class="example">
-                <span class="example-word">{f.example.from}</span>
-                <Icon name="arrow" size={18} />
-                <span class="example-say">"{f.example.to}"</span>
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-
-      <div class="closer-look">
-        {closerLook.map((shot) => (
-          <figure class="window window-sm reveal">
-            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span><b>{shot.name}</b></div>
-            <div class="window-shot">
-              <img
-                src={`/assets/screenshots/${shot.file}-760.webp`}
-                srcset={`/assets/screenshots/${shot.file}-480.webp 480w, /assets/screenshots/${shot.file}-760.webp 760w`}
-                sizes="(max-width: 36rem) 100vw, 33rem"
-                width="760" height="470"
-                loading="lazy" decoding="async"
-                alt={shot.alt}
-              />
-            </div>
-            <figcaption>{shot.caption}</figcaption>
-          </figure>
-        ))}
+    <div class="container final reveal">
+      <h2 id="features">Everything a script needs.<br /><span class="muted">Nothing it does not.</span></h2>
+      <p>Six English voices, a pronunciation list, full scripts or short samples, and standard WAV audio.</p>
+      <div class="btn-row btn-row-center">
+        <a class="btn btn-primary" href="/features/">See all features</a>
       </div>
     </div>
   </section>
@@ -161,7 +101,7 @@ const closerLook = [
       </ul>
       <div class="btn-row btn-row-center reveal">
         <a class="link-more link-light" href="/privacy-policy/">Read the Privacy Policy <Icon name="chevron" size={18} /></a>
-        <a class="link-more link-light" href="/contact/#offline">Check that it works offline <Icon name="chevron" size={18} /></a>
+        <a class="link-more link-light" href="/contact/">Check that it works offline <Icon name="chevron" size={18} /></a>
       </div>
     </div>
   </section>
@@ -183,56 +123,11 @@ const closerLook = [
 
   <!-- Download -->
   <section class="section section-alt" aria-labelledby="download">
-    <div class="container">
-      <header class="section-head reveal">
-        <p class="eyebrow">Download</p>
-        <h2 id="download">Get Textaudible {product.version}.</h2>
-        <p>Free. The speech engine and voices are included, so it works offline from the first launch.</p>
-      </header>
-
-      <ul class="choices">
-        {downloadChoices.map((c, i) => (
-          <li class={`choice reveal ${i === 0 ? 'choice-main' : ''}`}>
-            <span class="tile-icon"><Icon name={c.icon} size={26} /></span>
-            <h3>{c.title}</h3>
-            <p>{c.text}</p>
-            <p class="choice-meta">{c.meta}</p>
-            <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={hrefFor(c.href)}>{c.cta}</a>
-            {c.id === 'windows' && (
-              <p class="choice-note">The installer is not code-signed, so Windows SmartScreen may show "Windows protected your PC". Choose More info, then Run anyway.</p>
-            )}
-          </li>
-        ))}
-      </ul>
-
-      <div class="disclosures">
-        <details class="disclosure">
-          <summary>All files and sizes <Icon name="chevronDown" size={20} /></summary>
-          <div class="disclosure-body">
-            <div class="table-wrap">
-              <table>
-                <caption class="visually-hidden">Files on GitHub releases</caption>
-                <thead><tr><th scope="col">For</th><th scope="col">File</th><th scope="col">Size</th></tr></thead>
-                <tbody>
-                  {packages.map((p) => (
-                    <tr><td>{p.platform}</td><td><code>{p.file}</code></td><td>{p.size}</td></tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p class="small">Each release includes a SHA256SUMS file, so you can check your download before you install it. Step-by-step instructions are in <a href={links.install}>INSTALL.md</a>.</p>
-          </div>
-        </details>
-        <details class="disclosure" id="requirements">
-          <summary>System requirements <Icon name="chevronDown" size={20} /></summary>
-          <div class="disclosure-body">
-            <dl class="req-list">
-              {requirements.map((r) => (
-                <div><dt>{r.label}</dt><dd>{r.value}</dd></div>
-              ))}
-            </dl>
-          </div>
-        </details>
+    <div class="container final reveal">
+      <h2 id="download">Get Textaudible {product.version}.</h2>
+      <p>Free. The speech engine and voices are included, so it works offline from the first launch.</p>
+      <div class="btn-row btn-row-center">
+        <a class="btn btn-primary" href="/download/">See download options</a>
       </div>
     </div>
   </section>

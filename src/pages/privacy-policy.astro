@@ -1,6 +1,6 @@
 ---
 import Legal from '../layouts/Legal.astro';
-import { Content, getHeadings } from '../legal/PRIVACY.md';
+import { Content } from '../legal/PRIVACY.md';
 import { links, product } from '../data/site';
 ---
 <Legal
@@ -8,10 +8,8 @@ import { links, product } from '../data/site';
   description="The Textaudible Privacy Policy. Textaudible runs entirely on your computer and sends nothing anywhere."
   sourcePath="docs/legal/PRIVACY.md"
   docName="Privacy Policy"
-  headings={getHeadings()}
+ 
 >
-  <li slot="toc-extra"><a href="#about-this-website">About this website</a></li>
-
   <Content />
 
   <section slot="after" class="site-privacy" aria-labelledby="about-this-website">

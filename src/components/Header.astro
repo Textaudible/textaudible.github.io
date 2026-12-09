@@ -3,9 +3,9 @@ import { product } from '../data/site';
 
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/#features', label: 'Features' },
+  { href: '/features/', label: 'Features' },
   { href: '/privacy-policy/', label: 'Privacy' },
-  { href: '/#download', label: 'Download' },
+  { href: '/download/', label: 'Download' },
   { href: '/contact/', label: 'Support' },
 ];
 ---
@@ -24,6 +24,6 @@ const nav = [
         ))}
       </ul>
     </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="/#download">Download</a>
+    <a class="btn btn-primary btn-sm header-cta" href="/download/">Download</a>
   </div>
 </header>
