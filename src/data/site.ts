@@ -26,7 +26,6 @@ export const links = {
   tag: TAG,
   releases: `${REPO}/releases`,
   issues: `${REPO}/issues`,
-  // TODO(owner): this link works once the app is published in the Microsoft Store.
   store: 'https://apps.microsoft.com/detail/9N85SG5X3W8S',
   install: `${REPO}/blob/${TAG}/docs/INSTALL.md`,
   thirdParty: `${REPO}/blob/${TAG}/THIRD_PARTY_LICENSES.md`,
@@ -35,9 +34,6 @@ export const links = {
   githubPrivacy:
     'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
 };
-
-/** Set to true once the Microsoft Store listing is live, then remove the TODO notes. */
-export const STORE_LIVE = false;
 
 /** Support email with a ready-to-fill template. */
 export const supportMailto = (() => {
