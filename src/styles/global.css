@@ -242,7 +242,6 @@ main:focus { outline: none; }
 }
 .hero-lead { margin: 1.25rem auto 0; max-width: 36rem; font-size: clamp(1.0625rem, 2vw, 1.1875rem); }
 .hero-fine { margin: 1.5rem 0 0; font-size: 0.9375rem; }
-.hero .todo { margin: 1.5rem auto 0; max-width: 36rem; text-align: left; }
 
 /* ---------- Product window (screenshot frame) ---------- */
 .showcase { margin-top: clamp(-9rem, -12vw, -6rem); position: relative; }
@@ -263,7 +262,6 @@ main:focus { outline: none; }
 .window-bar span { width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--hairline); }
 .window-bar b { margin: 0 auto; font-weight: 600; padding-right: 2.5rem; }
 .window-body { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 1.5rem; }
-.window-body .todo { max-width: 28rem; text-align: center; }
 .window figcaption { padding: 0.85rem 1.25rem 1rem; font-size: 0.875rem; color: var(--text-2); text-align: center; border-top: 1px solid var(--hairline); }
 .window-sm .window-body { aspect-ratio: 4 / 3; }
 /* Real screenshots: shown at their natural shape, edge to edge inside the frame. */
@@ -526,22 +524,6 @@ tbody tr:last-child td { border-bottom: 0; }
 .aside-note { color: var(--text-2); font-size: 0.9375rem; }
 .site-privacy { margin-top: 3rem; padding: 1.75rem; border-radius: var(--r-lg); background: var(--bg-alt); }
 .site-privacy h2 { font-size: 1.375rem; margin-bottom: 1rem; }
-
-/* ---------- TODO markers: owner review only ---------- */
-/* Fixed light colours in both themes, so contrast stays AAA. */
-.todo {
-  background: #FEF3C7; color: #111827;
-  border: 1.5px dashed #92400E; border-radius: var(--r-sm);
-  padding: 0.85rem 1rem; margin: 0 0 1rem; font-size: 0.9375rem; line-height: 1.5;
-}
-.todo p:last-child { margin-bottom: 0; }
-.todo code { background: #FFFFFF; color: #111827; border-color: #E5C07B; }
-.todo blockquote { margin: 0.75rem 0; padding: 0.5rem 1rem; background: #FFFFFF; border-left: 3px solid #92400E; border-radius: 6px; }
-.todo a { color: #0B3D91; }
-.todo :focus-visible { outline-color: #0B3D91; }
-.todo-title { margin-bottom: 0.5rem; }
-aside.todo { margin-bottom: 2.5rem; }
-.window-body .todo { margin: 0; }
 
 /* ---------- 404 ---------- */
 .notfound { max-width: 38rem; text-align: center; }
