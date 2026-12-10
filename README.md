@@ -52,7 +52,3 @@ The files in `src/legal/` are exact copies from the app repository. Never edit t
 The full workflow, branch names and commit messages are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 GitHub Pages must be set to deploy from GitHub Actions: **Settings, Pages, Build and deployment, Source: GitHub Actions**.
-
-## Open items
-
-Search the built site for `class="todo"` to find every visible owner note.

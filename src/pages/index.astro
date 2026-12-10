@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Todo from '../components/Todo.astro';
-import { product, links, steps, limitations, STORE_LIVE } from '../data/site';
+import { product, links, steps, limitations } from '../data/site';
 ---
 <Base
   title="Textaudible: offline text-to-speech for content creators"
@@ -20,9 +19,6 @@ import { product, links, steps, limitations, STORE_LIVE } from '../data/site';
         <a class="link-more link-light" href="/download/">More download options <Icon name="chevron" size={18} /></a>
       </div>
       <p class="hero-fine">Free. No account, subscription, advertising or in-app purchases.</p>
-      {!STORE_LIVE && (
-        <Todo>TODO: The Microsoft Store listing is not live yet. The Store button works once the app is published. Then set STORE_LIVE to true in src/data/site.ts.</Todo>
-      )}
     </div>
   </section>
 
